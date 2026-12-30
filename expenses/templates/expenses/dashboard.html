@@ -1,0 +1,22 @@
+{% extends "expenses/base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card"><div>Total paid</div><div class="amount">{{ total_paid }}</div></div>
+  <div class="card"><div>Total pending</div><div class="amount">{{ total_pending }}</div></div>
+</div>
+<h3>Totals by category</h3>
+<table>
+  <tr><th>Category</th><th>Total</th></tr>
+  {% for category in by_category %}
+  <tr><td>{{ category.name }}</td><td>{{ category.total|default:0 }}</td></tr>
+  {% empty %}<tr><td colspan="2">No categories yet.</td></tr>{% endfor %}
+</table>
+<h3>Recent expenses</h3>
+<table>
+  <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Paid</th></tr>
+  {% for expense in recent_expenses %}
+  <tr><td>{{ expense.date }}</td><td>{{ expense.description }}</td><td>{{ expense.category }}</td><td>{{ expense.amount }}</td><td>{{ expense.paid|yesno:"Yes,No" }}</td></tr>
+  {% empty %}<tr><td colspan="5">No expenses yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}
